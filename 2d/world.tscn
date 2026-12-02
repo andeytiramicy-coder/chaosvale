@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d2ow8jxabb1fi"]
+
+[ext_resource type="Script" uid="uid://dnt63unn8es4g" path="res://2d/world.gd" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://bx3eahkwuvjee" path="res://2d/hero.gd" id="2_aqk2v"]
+[ext_resource type="Script" uid="uid://dt8scqxcupqp6" path="res://2d/joystick.gd" id="3_036b0"]
+
+[node name="World" type="Node2D" unique_id=559001881]
+script = ExtResource("1_tlwt5")
+
+[node name="Hero" type="CharacterBody2D" parent="." unique_id=1569823808]
+script = ExtResource("2_aqk2v")
+
+[node name="Camera2D" type="Camera2D" parent="Hero" unique_id=576937805]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=950122814]
+
+[node name="Joystick" type="Control" parent="CanvasLayer" unique_id=1064310535]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_036b0")
