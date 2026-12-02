@@ -1,7 +1,7 @@
 extends Node2D
 
-const BaseDB = preload("res://base_db.gd")
-const BaseVisualsScript = preload("res://base_visuals.gd")
+const BaseDB = preload("res://2d/base_db.gd")
+const BaseVisualsScript = preload("res://2d/base_visuals.gd")
 
 var structures = []
 var hero_ref: Node2D

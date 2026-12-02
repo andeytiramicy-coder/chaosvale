@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Pop = preload("res://world_population.gd")
+const Pop = preload("res://2d/world_population.gd")
 
 # Прокручивает 1 игровой час для порции или всех 100 000 персонажей
 static func simulate_hours(pop: Pop, hours: int = 1):

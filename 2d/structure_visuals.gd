@@ -1,8 +1,8 @@
 extends Node2D
 
-const DB = preload("res://structure_db.gd")
-const Baker = preload("res://building_baker.gd")
-const Painter = preload("res://model_painter.gd")
+const DB = preload("res://2d/structure_db.gd")
+const Baker = preload("res://2d/building_baker.gd")
+const Painter = preload("res://2d/model_painter.gd")
 
 var structure_mgr: Node2D
 

@@ -1,6 +1,6 @@
 extends Node2D
 
-const Actions = preload("res://action_system.gd")
+const Actions = preload("res://2d/action_system.gd")
 
 var hero_ref: Node2D
 var active_type: String = ""

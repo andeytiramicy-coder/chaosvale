@@ -1,7 +1,7 @@
 extends Node2D
 
-const DB = preload("res://entity_db.gd")
-const EnemyVisualsScript = preload("res://enemy_visuals.gd")
+const DB = preload("res://2d/entity_db.gd")
+const EnemyVisualsScript = preload("res://2d/enemy_visuals.gd")
 
 var enemies = []
 var hero_ref: Node2D

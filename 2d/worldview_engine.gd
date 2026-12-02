@@ -1,6 +1,6 @@
 extends RefCounted
 
-const Pop = preload("res://world_population.gd")
+const Pop = preload("res://2d/world_population.gd")
 
 const JOBS = [
 	"лесоруб", "кузнец", "охотник", "рыбак", "рудокоп",

@@ -1,7 +1,7 @@
 extends RefCounted
 
-const Actions = preload("res://action_system.gd")
-const BuildAI = preload("res://worker_build_ai.gd")
+const Actions = preload("res://2d/action_system.gd")
+const BuildAI = preload("res://2d/worker_build_ai.gd")
 
 static func step_unit(u: Dictionary, idx: int, all_units: Array, hero: Node2D, world: Node2D, enemy_mgr: Node2D, delta: float):
 	if u["cd"] > 0.0: u["cd"] -= delta

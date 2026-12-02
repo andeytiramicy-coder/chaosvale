@@ -1,6 +1,6 @@
 extends Node2D
 
-const Baker = preload("res://sprite_baker.gd")
+const Baker = preload("res://2d/sprite_baker.gd")
 
 var world_ref: Node2D
 

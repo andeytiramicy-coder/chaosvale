@@ -1,7 +1,7 @@
 extends CanvasLayer
 
-const DB = preload("res://structure_db.gd")
-const ThemeHelper = preload("res://hud_theme.gd")
+const DB = preload("res://2d/structure_db.gd")
+const ThemeHelper = preload("res://2d/hud_theme.gd")
 
 var hero_ref: CharacterBody2D
 var current_building: Dictionary = {}

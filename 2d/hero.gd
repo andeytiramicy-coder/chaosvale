@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
-const Actions = preload("res://action_system.gd")
-const SetupHelper = preload("res://hero_setup.gd")
-const Motor = preload("res://hero_motor.gd")
-const StatsHelper = preload("res://hero_stats.gd")
+const Actions = preload("res://2d/action_system.gd")
+const SetupHelper = preload("res://2d/hero_setup.gd")
+const Motor = preload("res://2d/hero_motor.gd")
+const StatsHelper = preload("res://2d/hero_stats.gd")
 
 const DASH_SPEED: float = 850.0
 const DASH_DURATION: float = 0.16

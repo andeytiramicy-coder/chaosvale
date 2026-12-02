@@ -1,6 +1,6 @@
 extends Node2D
 
-const ThemeHelper = preload("res://hud_theme.gd")
+const ThemeHelper = preload("res://2d/hud_theme.gd")
 
 var hero_ref: CharacterBody2D
 var panel: Panel

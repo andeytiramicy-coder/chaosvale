@@ -1,6 +1,6 @@
 extends Node2D
 
-const CampVisualsScript = preload("res://camp_visuals.gd")
+const CampVisualsScript = preload("res://2d/camp_visuals.gd")
 
 var camps = {} # Ключ: Vector2i(wx, wy), Значение: {"type": "small"/"big", "hp": float, "max_hp": float, "timer": float}
 var world_ref: Node2D

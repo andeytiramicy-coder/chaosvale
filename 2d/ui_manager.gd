@@ -1,9 +1,9 @@
 extends CanvasLayer
 
-const MinimapScript = preload("res://minimap_ui.gd")
-const ForgeDialogScript = preload("res://forge_dialog.gd")
-const InspectorScript = preload("res://unit_inspector_ui.gd")
-const ThemeHelper = preload("res://hud_theme.gd")
+const MinimapScript = preload("res://2d/minimap_ui.gd")
+const ForgeDialogScript = preload("res://2d/forge_dialog.gd")
+const InspectorScript = preload("res://2d/unit_inspector_ui.gd")
+const ThemeHelper = preload("res://2d/hud_theme.gd")
 
 var hero_ref: Node2D
 var res_label: Label

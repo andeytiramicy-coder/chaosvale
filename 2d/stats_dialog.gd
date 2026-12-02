@@ -1,7 +1,7 @@
 extends Control
 
-const StatsHelper = preload("res://hero_stats.gd")
-const ThemeHelper = preload("res://hud_theme.gd")
+const StatsHelper = preload("res://2d/hero_stats.gd")
+const ThemeHelper = preload("res://2d/hud_theme.gd")
 
 var hero_ref: CharacterBody2D
 var panel: Panel

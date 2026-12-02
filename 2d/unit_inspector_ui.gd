@@ -1,12 +1,12 @@
 extends Control
 
-const RingScript = preload("res://selection_ring.gd")
-const Picker = preload("res://unit_picker.gd")
-const StatsDialogScript = preload("res://stats_dialog.gd")
-const BuildPlacerScript = preload("res://build_placement.gd")
-const BaseDB = preload("res://base_db.gd")
-const DialogueBoxScript = preload("res://dialogue_box.gd")
-const Layout = preload("res://inspector_layout.gd")
+const RingScript = preload("res://2d/selection_ring.gd")
+const Picker = preload("res://2d/unit_picker.gd")
+const StatsDialogScript = preload("res://2d/stats_dialog.gd")
+const BuildPlacerScript = preload("res://2d/build_placement.gd")
+const BaseDB = preload("res://2d/base_db.gd")
+const DialogueBoxScript = preload("res://2d/dialogue_box.gd")
+const Layout = preload("res://2d/inspector_layout.gd")
 
 var hero_ref: Node2D
 var world_ref: Node2D

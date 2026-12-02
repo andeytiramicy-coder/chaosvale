@@ -1,6 +1,6 @@
 extends Node2D
 
-const Painter = preload("res://model_painter.gd")
+const Painter = preload("res://2d/model_painter.gd")
 
 var hero_ref: CharacterBody2D
 

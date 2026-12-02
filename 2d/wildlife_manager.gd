@@ -1,6 +1,6 @@
 extends Node2D
 
-const DB = preload("res://entity_db.gd")
+const DB = preload("res://2d/entity_db.gd")
 
 var animals = [] # {"type": String, "pos": Vector2, "hp": float, "max_hp": float, "dir": Vector2, "timer": float, "facing": float, "anim": float, "atk_cd": float, "tamed": bool, "heart_timer": float}
 var lassos = []  # {"pos": Vector2, "vel": Vector2, "age": float, "active": bool}

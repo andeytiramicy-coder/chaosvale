@@ -1,16 +1,16 @@
 extends Node2D
 
-const ChunkScript = preload("res://chunk.gd")
-const ObjectVisualsScript = preload("res://object_visuals.gd")
-const CampManagerScript = preload("res://camp_manager.gd")
-const StructureManagerScript = preload("res://structure_manager.gd")
-const TerrainGenScript = preload("res://terrain_generator.gd")
-const WildlifeManagerScript = preload("res://wildlife_manager.gd")
-const HarvestEffectsScript = preload("res://harvest_effects.gd")
-const HarvestHelper = preload("res://world_harvest.gd")
-const PopScript = preload("res://world_population.gd")
-const FateSim = preload("res://fate_simulator.gd")
-const TimeScript = preload("res://time_system.gd")
+const ChunkScript = preload("res://2d/chunk.gd")
+const ObjectVisualsScript = preload("res://2d/object_visuals.gd")
+const CampManagerScript = preload("res://2d/camp_manager.gd")
+const StructureManagerScript = preload("res://2d/structure_manager.gd")
+const TerrainGenScript = preload("res://2d/terrain_generator.gd")
+const WildlifeManagerScript = preload("res://2d/wildlife_manager.gd")
+const HarvestEffectsScript = preload("res://2d/harvest_effects.gd")
+const HarvestHelper = preload("res://2d/world_harvest.gd")
+const PopScript = preload("res://2d/world_population.gd")
+const FateSim = preload("res://2d/fate_simulator.gd")
+const TimeScript = preload("res://2d/time_system.gd")
 
 var tile_size = 32
 var chunk_size = 10

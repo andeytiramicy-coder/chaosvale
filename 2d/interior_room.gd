@@ -1,7 +1,7 @@
 extends Node2D
 
-const Painter = preload("res://model_painter.gd")
-const Worldview = preload("res://worldview_engine.gd")
+const Painter = preload("res://2d/model_painter.gd")
+const Worldview = preload("res://2d/worldview_engine.gd")
 
 var building_data: Dictionary = {}
 var hero_ref: Node2D

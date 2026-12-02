@@ -1,14 +1,14 @@
 extends RefCounted
 
-const FightControlsScript = preload("res://fight_controls.gd")
-const CameraControllerScript = preload("res://camera_controller.gd")
-const BaseManagerScript = preload("res://base_manager.gd")
-const EnemyManagerScript = preload("res://enemy_manager.gd")
-const UnitManagerScript = preload("res://unit_manager.gd")
-const LootManagerScript = preload("res://loot_manager.gd")
-const UIManagerScript = preload("res://ui_manager.gd")
-const HeroVisualsScript = preload("res://hero_visuals.gd")
-const ShipwreckIntroScript = preload("res://shipwreck_intro.gd")
+const FightControlsScript = preload("res://2d/fight_controls.gd")
+const CameraControllerScript = preload("res://2d/camera_controller.gd")
+const BaseManagerScript = preload("res://2d/base_manager.gd")
+const EnemyManagerScript = preload("res://2d/enemy_manager.gd")
+const UnitManagerScript = preload("res://2d/unit_manager.gd")
+const LootManagerScript = preload("res://2d/loot_manager.gd")
+const UIManagerScript = preload("res://2d/ui_manager.gd")
+const HeroVisualsScript = preload("res://2d/hero_visuals.gd")
+const ShipwreckIntroScript = preload("res://2d/shipwreck_intro.gd")
 
 static func init_all(hero: CharacterBody2D):
 	var world = hero.world

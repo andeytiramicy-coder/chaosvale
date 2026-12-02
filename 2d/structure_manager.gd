@@ -1,11 +1,11 @@
 extends Node2D
 
-const VisualsScript = preload("res://structure_visuals.gd")
-const RoomScript = preload("res://interior_room.gd")
-const ContractorScript = preload("res://native_contractor_ui.gd")
-const VillageIntroScript = preload("res://village_builder_intro.gd")
-const Spawner = preload("res://structure_spawner.gd")
-const Worldview = preload("res://worldview_engine.gd")
+const VisualsScript = preload("res://2d/structure_visuals.gd")
+const RoomScript = preload("res://2d/interior_room.gd")
+const ContractorScript = preload("res://2d/native_contractor_ui.gd")
+const VillageIntroScript = preload("res://2d/village_builder_intro.gd")
+const Spawner = preload("res://2d/structure_spawner.gd")
+const Worldview = preload("res://2d/worldview_engine.gd")
 
 var structures: Array = []
 var world_ref: Node2D

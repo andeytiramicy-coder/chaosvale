@@ -1,8 +1,8 @@
 extends Node2D
 
-const DB = preload("res://entity_db.gd")
-const Brain = preload("res://worker_brain.gd")
-const Painter = preload("res://model_painter.gd")
+const DB = preload("res://2d/entity_db.gd")
+const Brain = preload("res://2d/worker_brain.gd")
+const Painter = preload("res://2d/model_painter.gd")
 
 const WORKER_NAMES = ["Бруно", "Ганс", "Олаф", "Томас", "Эрик", "Карл", "Генрих", "Мартин"]
 

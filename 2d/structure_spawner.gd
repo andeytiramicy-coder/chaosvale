@@ -1,7 +1,7 @@
 extends RefCounted
 
-const DB = preload("res://structure_db.gd")
-const Pop = preload("res://world_population.gd")
+const DB = preload("res://2d/structure_db.gd")
+const Pop = preload("res://2d/world_population.gd")
 
 const REGION_PREFIXES = [
 	"Вольный", "Северный", "Старый", "Пепельный", "Каменный",

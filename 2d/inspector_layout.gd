@@ -1,10 +1,10 @@
 extends RefCounted
 
-const PortraitScript = preload("res://portrait_renderer.gd")
-const ThemeHelper = preload("res://hud_theme.gd")
-const BuildIconScript = preload("res://build_icon.gd")
-const InfoHelper = preload("res://unit_info_helper.gd")
-const BaseDB = preload("res://base_db.gd")
+const PortraitScript = preload("res://2d/portrait_renderer.gd")
+const ThemeHelper = preload("res://2d/hud_theme.gd")
+const BuildIconScript = preload("res://2d/build_icon.gd")
+const InfoHelper = preload("res://2d/unit_info_helper.gd")
+const BaseDB = preload("res://2d/base_db.gd")
 
 static func build_hud(owner: Control, hero_ref: Node2D, click_cb: Callable) -> Dictionary:
 	var s = owner.get_viewport().get_visible_rect().size

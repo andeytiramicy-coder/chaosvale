@@ -1,7 +1,7 @@
 extends RefCounted
 
-const DB = preload("res://entity_db.gd")
-const BaseDB = preload("res://base_db.gd")
+const DB = preload("res://2d/entity_db.gd")
+const BaseDB = preload("res://2d/base_db.gd")
 
 static func perform_attack(attacker_pos: Vector2, facing_dir: float, damage: float, radius: float, world: Node2D, enemy_mgr: Node2D, owner_hero: Node2D) -> bool:
 	var hit_center = attacker_pos + Vector2(facing_dir * 35.0, -10.0)

@@ -1,8 +1,8 @@
 extends Node2D
 
-const StructuresScript = preload("res://structures.gd")
-const MerchantScript = preload("res://merchant_npc.gd")
-const ShopDialogScript = preload("res://shop_dialog.gd")
+const StructuresScript = preload("res://2d/structures.gd")
+const MerchantScript = preload("res://2d/merchant_npc.gd")
+const ShopDialogScript = preload("res://2d/shop_dialog.gd")
 
 var hero_ref: Node2D
 var ui_mgr: CanvasLayer
