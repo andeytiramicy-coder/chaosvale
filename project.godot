@@ -13,7 +13,7 @@ config_version=5
 config/name="Chaosvale"
 run/main_scene="uid://d2ow8jxabb1fi"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://2d/icon.svg"
+config/icon="uid://d18lmo85fgae3"
 
 [display]
 
