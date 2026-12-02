@@ -4,6 +4,7 @@ const MinimapScript = preload("res://2d/minimap_ui.gd")
 const ForgeDialogScript = preload("res://2d/forge_dialog.gd")
 const InspectorScript = preload("res://2d/unit_inspector_ui.gd")
 const ThemeHelper = preload("res://2d/hud_theme.gd")
+const JoystickScript = preload("res://2d/joystick.gd")
 
 var hero_ref: Node2D
 var res_label: Label
@@ -18,9 +19,19 @@ var _fps_timer: float = 0.0
 
 func setup(hero: Node2D):
 	hero_ref = hero
-	var is_mobile = OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios")
-	
-	if not is_mobile and hero_ref.joystick:
+	var is_mobile = OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("ios") or DisplayServer.is_touchscreen_available() or OS.has_feature("web")
+
+	if is_mobile:
+		if hero_ref.joystick == null:
+			var joy = Control.new()
+			joy.set_script(JoystickScript)
+			add_child(joy)
+			hero_ref.joystick = joy
+			if hero_ref.controls:
+				hero_ref.controls.joystick_ref = joy
+		hero_ref.joystick.visible = true
+		hero_ref.joystick.z_index = 30
+	elif hero_ref.joystick:
 		hero_ref.joystick.visible = false
 	
 	res_label = create_shadow_label(Vector2(132, 60), 17, Color.WHITE)
