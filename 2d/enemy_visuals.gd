@@ -33,6 +33,9 @@ func _draw():
 		elif m_type == "murloc":
 			_draw_murloc(step, out)
 			
+		if e.get("hurt_flash", 0.0) > 0.0:
+			draw_circle(Vector2(0, -18), 16.0 if m_type == "orc" else 12.0, Color(1, 1, 1, 0.65))
+
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		
 		var top_y = -46 if m_type == "orc" else -37

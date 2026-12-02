@@ -2,18 +2,27 @@ extends Node
 
 var cam: Camera2D
 var target_zoom: float = 1.2
-const MIN_ZOOM: float = 0.55 # Максимальное отдаление (виден весь район)
-const MAX_ZOOM: float = 1.85 # Максимальное приближение
+var shake_strength: float = 0.0
+const MIN_ZOOM: float = 0.55
+const MAX_ZOOM: float = 1.85
 
 func setup(camera_node: Camera2D):
 	cam = camera_node
 	if cam:
 		cam.zoom = Vector2(target_zoom, target_zoom)
 
+func add_shake(amount: float):
+	shake_strength = max(shake_strength, amount)
+
 func _process(delta: float):
 	if cam:
 		var z = lerpf(cam.zoom.x, target_zoom, 10.0 * delta)
 		cam.zoom = Vector2(z, z)
+		if shake_strength > 0.1:
+			cam.offset = Vector2(randf_range(-shake_strength, shake_strength), randf_range(-shake_strength, shake_strength))
+			shake_strength = lerpf(shake_strength, 0.0, 16.0 * delta)
+		else:
+			cam.offset = Vector2.ZERO
 
 func zoom_in():
 	target_zoom = clampf(target_zoom + 0.15, MIN_ZOOM, MAX_ZOOM)

@@ -4,6 +4,8 @@ const Actions = preload("res://2d/action_system.gd")
 const SetupHelper = preload("res://2d/hero_setup.gd")
 const Motor = preload("res://2d/hero_motor.gd")
 const StatsHelper = preload("res://2d/hero_stats.gd")
+const CombatDB = preload("res://2d/combat_2d_db.gd")
+const MeleeSwingScript = preload("res://2d/melee_swing_2d.gd")
 
 const DASH_SPEED: float = 850.0
 const DASH_DURATION: float = 0.16
@@ -34,6 +36,8 @@ var is_talking: bool = false
 
 var attack_timer: float = 0.0
 var attack_cd_timer: float = 0.0
+var combo_step: int = 0
+var combo_window_timer: float = 0.0
 var dash_timer: float = 0.0
 var dash_cooldown: float = 0.0
 var dash_vector: Vector2 = Vector2.ZERO
@@ -93,9 +97,24 @@ func _physics_process(delta: float):
 
 func _on_attack_pressed():
 	if is_talking or attack_cd_timer > 0.0: return
-	attack_timer = 0.25
-	attack_cd_timer = attack_cooldown_max
-	Actions.perform_attack(global_position, facing_dir, attack_damage, 85.0, world, enemy_mgr, self)
+	combo_step = (combo_step % 3) + 1
+	var cfg = CombatDB.STEPS[combo_step - 1]
+	attack_timer = cfg["duration"]
+	attack_cd_timer = cfg["duration"] * 0.85
+	combo_window_timer = CombatDB.COMBO_WINDOW
+	if combo_step == 3:
+		combo_step = 0
+
+	var aim = last_move_dir.normalized() if last_move_dir.length() > 0.01 else Vector2(facing_dir, 0)
+	if abs(aim.x) > 0.05:
+		facing_dir = 1.0 if aim.x > 0.0 else -1.0
+
+	if world:
+		var swing = Node2D.new()
+		swing.set_script(MeleeSwingScript)
+		swing.z_index = 12
+		world.add_child(swing)
+		swing.setup(self, world, aim, cfg)
 
 func _on_harvest_pressed():
 	pass
@@ -113,9 +132,12 @@ func _on_dash_pressed():
 	rts_order_type = ""
 	dash_timer = DASH_DURATION
 	dash_cooldown = DASH_COOLDOWN
+	invuln_timer = DASH_DURATION + 0.08
 	dash_vector = last_move_dir
 	if abs(dash_vector.x) > 0.1:
 		facing_dir = 1.0 if dash_vector.x > 0.0 else -1.0
+	if world and world.combat_fx:
+		world.combat_fx.spawn_dash_ghost(global_position, facing_dir)
 
 func _on_build_fence():
 	Actions.try_build("fence", global_position + Vector2(facing_dir * 45.0, 0), self, base_mgr)

@@ -32,7 +32,10 @@ func spawn_monster(m_type: String, pos: Vector2, home_pos: Vector2):
 		"anim": randf() * 6.0,
 		"patrol_target": home_pos,
 		"patrol_wait": randf_range(0.5, 2.0),
-		"atk_cd": 0.0
+		"atk_cd": 0.0,
+		"vel": Vector2.ZERO,
+		"stun": 0.0,
+		"hurt_flash": 0.0
 	})
 
 func _process(delta: float):
@@ -53,8 +56,20 @@ func _process(delta: float):
 				world_ref.spawn_loot("gold", gold_reward, drop_pos)
 			continue
 			
-		if e["atk_cd"] > 0.0:
-			e["atk_cd"] -= delta
+		if e["atk_cd"] > 0.0: e["atk_cd"] -= delta
+		if e["hurt_flash"] > 0.0: e["hurt_flash"] -= delta
+
+		if e["vel"].length() > 8.0:
+			var slide = e["vel"] * delta
+			if world_ref.get_terrain_speed_mult(e["pos"] + slide) > 0.0:
+				e["pos"] += slide
+			e["vel"] = e["vel"].lerp(Vector2.ZERO, 10.0 * delta)
+		else:
+			e["vel"] = Vector2.ZERO
+
+		if e["stun"] > 0.0:
+			e["stun"] -= delta
+			continue
 			
 		var target_pos = _get_aggro_target(e)
 		if target_pos != Vector2.INF:

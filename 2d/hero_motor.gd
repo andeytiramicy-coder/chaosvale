@@ -5,7 +5,11 @@ static func step(hero: CharacterBody2D, delta: float):
 	if hero.attack_cd_timer > 0.0: hero.attack_cd_timer -= delta
 	if hero.dash_cooldown > 0.0: hero.dash_cooldown -= delta
 	if hero.invuln_timer > 0.0: hero.invuln_timer -= delta
-	
+	if hero.combo_window_timer > 0.0:
+		hero.combo_window_timer -= delta
+		if hero.combo_window_timer <= 0.0:
+			hero.combo_step = 0
+
 	if hero.is_talking:
 		hero.velocity = Vector2.ZERO
 		hero.rts_order_type = ""
@@ -114,9 +118,11 @@ static func _check_auto_attack(hero: CharacterBody2D):
 					break
 			if target_pos != Vector2.INF: break
 	if target_pos != Vector2.INF:
-		var diff_x = target_pos.x - hero.global_position.x
-		if abs(diff_x) > 1.0:
-			hero.facing_dir = 1.0 if diff_x > 0.0 else -1.0
+		var aim = (target_pos - hero.global_position).normalized()
+		if aim != Vector2.ZERO:
+			hero.last_move_dir = aim
+		if abs(aim.x) > 0.05:
+			hero.facing_dir = 1.0 if aim.x > 0.0 else -1.0
 		hero._on_attack_pressed()
 
 static func _check_contact_damage(hero: CharacterBody2D):

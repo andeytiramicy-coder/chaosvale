@@ -62,8 +62,8 @@ func _draw():
 	var swing_ang = 0.0
 	var is_swinging = (hero_ref.attack_timer > 0.0)
 	if is_swinging:
-		var t = 1.0 - (hero_ref.attack_timer / 0.25)
-		swing_ang = lerpf(-1.1, 1.35, t)
+		var t = clampf(1.0 - (hero_ref.attack_timer / 0.32), 0.0, 1.0)
+		swing_ang = lerpf(-1.15, 1.45, t)
 	else:
 		swing_ang = -0.35 + sin(hero_ref.walk_time) * 0.08
 		

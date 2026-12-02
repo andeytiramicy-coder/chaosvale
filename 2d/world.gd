@@ -7,6 +7,7 @@ const StructureManagerScript = preload("res://2d/structure_manager.gd")
 const TerrainGenScript = preload("res://2d/terrain_generator.gd")
 const WildlifeManagerScript = preload("res://2d/wildlife_manager.gd")
 const HarvestEffectsScript = preload("res://2d/harvest_effects.gd")
+const CombatFxScript = preload("res://2d/combat_fx_2d.gd")
 const HarvestHelper = preload("res://2d/world_harvest.gd")
 const PopScript = preload("res://2d/world_population.gd")
 const FateSim = preload("res://2d/fate_simulator.gd")
@@ -29,6 +30,7 @@ var population = PopScript.new()
 
 var obj_visuals: Node2D
 var harvest_fx: Node2D
+var combat_fx: Node2D
 var camp_mgr: Node2D
 var structure_mgr: Node2D
 var wildlife_mgr: Node2D
@@ -49,7 +51,12 @@ func _ready():
 	harvest_fx.world_ref = self
 	harvest_fx.z_index = -3
 	add_child(harvest_fx)
-	
+
+	combat_fx = Node2D.new()
+	combat_fx.set_script(CombatFxScript)
+	combat_fx.z_index = 15
+	add_child(combat_fx)
+
 	camp_mgr = Node2D.new()
 	camp_mgr.set_script(CampManagerScript)
 	add_child(camp_mgr)

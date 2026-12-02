@@ -157,10 +157,10 @@ func _update_animals(delta: float):
 func _update_tamed_cow(c: Dictionary, spd: float, delta: float):
 	var home_target = hero_ref.global_position
 	var stop_dist = 75.0
-	if hero_ref.base_mgr and not hero_ref.base_mgr.campfires.is_empty():
-		for camp_pos in hero_ref.base_mgr.campfires:
-			if c["pos"].distance_to(camp_pos) < 280.0:
-				home_target = camp_pos
+	if hero_ref.base_mgr:
+		for st in hero_ref.base_mgr.structures:
+			if st["type"] == "camp" and c["pos"].distance_to(st["pos"]) < 280.0:
+				home_target = st["pos"]
 				stop_dist = 55.0
 				break
 				

@@ -12,7 +12,7 @@ var btn_blueprint: Button
 
 var active_contract: Dictionary = {}
 
-func setup(hero: CharacterBody2D):
+func setup(hero: CharacterBody2D, _mgr = null):
 	hero_ref = hero
 	visible = false
 	z_index = 60
@@ -38,6 +38,9 @@ func open_at(pos: Vector2):
 	global_position = pos
 	visible = true
 	_refresh()
+
+func open_for(struct_data: Dictionary):
+	open_at(struct_data["pos"] + Vector2(0, -40))
 
 func close_menu():
 	visible = false
