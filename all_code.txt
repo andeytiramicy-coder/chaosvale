@@ -1022,144 +1022,6 @@ const STEPS: Array[Dictionary] = [
 ]
 
 
---- C:\Projects\chaosvale\2d\combat_3d_config.gd ---
-
-extends RefCounted
-
-const COMBO_WINDOW: float = 0.75
-
-# Р¤Р°Р·С‹: windup (Р·Р°РјР°С…), active (РѕРєРЅРѕ СЂРµРіРёСЃС‚СЂР°С†РёРё СѓРґР°СЂР°), recovery (РІРѕР·РІСЂР°С‚)
-const COMBO_STEPS: Array[Dictionary] = [
-	{
-		"step": 1,
-		"dmg_mult": 1.0,
-		"range": 2.6,
-		"dot_min": 0.45,       # ~63В° РѕС‚ РІР·РіР»СЏРґР° РіРµСЂРѕСЏ (СЃРµРєС‚РѕСЂ ~126В°)
-		"knockback": 6.5,
-		"stun": 0.25,
-		"duration": 0.34,
-		"active_from": 0.25,   # РЈРґР°СЂ РЅР°С‡РёРЅР°РµС‚СЃСЏ РїРѕСЃР»Рµ 25% РІСЂРµРјРµРЅРё Р°РЅРёРјР°С†РёРё
-		"active_to": 0.65,     # Р—Р°РєР°РЅС‡РёРІР°РµС‚СЃСЏ РЅР° 65% (РґР°Р»СЊС€Рµ РёРґС‘С‚ РІРѕР·РІСЂР°С‚ РјРµС‡Р°)
-		"shake": 0.12,
-		"swing_angles": [Vector3(0, -55, -25), Vector3(0, 65, 20)] # РЎРїСЂР°РІР° РЅР°Р»РµРІРѕ
-	},
-	{
-		"step": 2,
-		"dmg_mult": 1.15,
-		"range": 2.8,
-		"dot_min": 0.35,       # Р‘РѕР»РµРµ С€РёСЂРѕРєРёР№ РїРµСЂРµС…РІР°С‚
-		"knockback": 8.0,
-		"stun": 0.30,
-		"duration": 0.36,
-		"active_from": 0.22,
-		"active_to": 0.68,
-		"shake": 0.18,
-		"swing_angles": [Vector3(15, 70, 35), Vector3(-20, -65, -30)] # РћР±СЂР°С‚РЅС‹Р№ РґРёР°РіРѕРЅР°Р»СЊРЅС‹Р№
-	},
-	{
-		"step": 3,
-		"dmg_mult": 1.75,      # Р¤РёРЅРёС€РµСЂ СЃ РєСЂРёС‚-РјРЅРѕР¶РёС‚РµР»РµРј
-		"range": 3.4,          # РЈРІРµР»РёС‡РµРЅРЅС‹Р№ СЂР°РґРёСѓСЃ
-		"dot_min": -0.25,      # РџРѕС‡С‚Рё РєСЂСѓРіРѕРІРѕР№ Р·Р°РјР°С… (~210В°)
-		"knockback": 14.5,     # РњРѕС‰РЅРѕРµ РѕС‚Р±СЂР°СЃС‹РІР°РЅРёРµ
-		"stun": 0.55,
-		"duration": 0.48,
-		"active_from": 0.30,   # Р§СѓС‚СЊ РґРѕР»СЊС€Рµ Р·Р°РјР°С… РїРµСЂРµРґ С‚СЏР¶С‘Р»С‹Рј СѓРґР°СЂРѕРј
-		"active_to": 0.75,
-		"shake": 0.38,
-		"swing_angles": [Vector3(-45, -80, -40), Vector3(35, 95, 45)] # РўСЏР¶С‘Р»С‹Р№ СЂСѓР±СЏС‰РёР№ С„РёРЅРёС€РµСЂ
-	}
-]
-
-
---- C:\Projects\chaosvale\2d\combat_3d_system.gd ---
-
-extends Node
-
-const Cfg = preload("res://combat_3d_config.gd")
-const Popup3D = preload("res://damage_popup_3d.gd")
-
-var hero: CharacterBody3D
-var rig: Node3D # РЎСЃС‹Р»РєР° РЅР° knight_rig_3d
-
-var combo_step: int = 0          # 0 = РїРѕРєРѕР№, 1..3 = С‚РµРєСѓС‰РёР№ СѓРґР°СЂ
-var combo_window_timer: float = 0.0
-var swing_timer: float = 0.0
-var is_attacking: bool = false
-var current_data: Dictionary = {}
-var hit_targets: Array = []      # Р—Р°С‰РёС‚Р° РѕС‚ РґРІРѕР№РЅРѕРіРѕ СѓСЂРѕРЅР° Р·Р° РѕРґРёРЅ РІР·РјР°С…
-
-func setup(hero_node: CharacterBody3D, rig_node: Node3D = null):
-	hero = hero_node
-	rig = rig_node
-
-func trigger_attack():
-	if is_attacking:
-		return
-	combo_step = (combo_step % 3) + 1
-	current_data = Cfg.COMBO_STEPS[combo_step - 1]
-	swing_timer = 0.0
-	combo_window_timer = Cfg.COMBO_WINDOW
-	is_attacking = true
-	hit_targets.clear()
-
-	if rig and rig.has_method("play_swing"):
-		rig.play_swing(combo_step, current_data["swing_angles"], current_data["duration"])
-
-func _physics_process(delta: float):
-	if not is_attacking:
-		if combo_step > 0:
-			combo_window_timer -= delta
-			if combo_window_timer <= 0.0:
-				combo_step = 0
-		return
-
-	swing_timer += delta
-	var dur: float = current_data["duration"]
-	var progress = clampf(swing_timer / dur, 0.0, 1.0)
-
-	# РџСЂРѕРІРµСЂРєР° РўРћР›Р¬РљРћ РІ Р°РєС‚РёРІРЅРѕР№ С„Р°Р·Рµ РІР·РјР°С…Р° (РёСЃРєР»СЋС‡Р°РµРј Р·Р°РјР°С… Рё РІРѕР·РІСЂР°С‚)
-	if progress >= current_data["active_from"] and progress <= current_data["active_to"]:
-		_detect_sector_hits()
-
-	if progress >= 1.0:
-		is_attacking = false
-		if combo_step == 3:
-			combo_step = 0 # РџРѕСЃР»Рµ 3-РіРѕ С„РёРЅРёС€РµСЂР° СЃРµСЂРёСЏ Р·Р°РІРµСЂС€Р°РµС‚СЃСЏ
-
-func _detect_sector_hits():
-	var forward = -hero.global_transform.basis.z.normalized()
-	forward.y = 0.0
-	var max_range: float = current_data["range"]
-	var dot_min: float = current_data["dot_min"]
-
-	for enemy in get_tree().get_nodes_in_group("enemies"):
-		if not is_instance_valid(enemy) or enemy in hit_targets:
-			continue
-		var to_enemy = enemy.global_position - hero.global_position
-		to_enemy.y = 0.0
-		var dist = to_enemy.length()
-		if dist > max_range or dist < 0.01:
-			continue
-
-		# РЈРіРѕР» РѕР±Р·РѕСЂР° С‡РµСЂРµР· СЃРєР°Р»СЏСЂРЅРѕРµ РїСЂРѕРёР·РІРµРґРµРЅРёРµ РІРµРєС‚РѕСЂРѕРІ dot()
-		if forward.dot(to_enemy.normalized()) >= dot_min:
-			hit_targets.append(enemy)
-			_apply_hit(enemy, to_enemy.normalized())
-
-func _apply_hit(enemy: Node3D, push_dir: Vector3):
-	var base_dmg = hero.get("attack_damage") if "attack_damage" in hero else 20.0
-	var is_finisher = (combo_step == 3)
-	var final_dmg = base_dmg * current_data["dmg_mult"] * randf_range(0.95, 1.1)
-
-	if enemy.has_method("take_hit"):
-		enemy.take_hit(final_dmg, push_dir * current_data["knockback"], current_data["stun"])
-
-	Popup3D.spawn(hero.get_parent(), enemy.global_position, final_dmg, is_finisher)
-	if hero.has_method("add_camera_shake"):
-		hero.add_camera_shake(current_data["shake"])
-
-
 --- C:\Projects\chaosvale\2d\combat_fx_2d.gd ---
 
 extends Node2D
@@ -1242,36 +1104,6 @@ func _draw():
 		var sz = int(15 * pop["scale"])
 		draw_string(font, pop["pos"] + Vector2(1, 1), pop["text"], HORIZONTAL_ALIGNMENT_CENTER, 80, sz, Color(0, 0, 0, a))
 		draw_string(font, pop["pos"], pop["text"], HORIZONTAL_ALIGNMENT_CENTER, 80, sz, Color(c.r, c.g, c.b, a))
-
-
---- C:\Projects\chaosvale\2d\damage_popup_3d.gd ---
-
-extends Label3D
-
-var vel: Vector3 = Vector3(0, 2.2, 0)
-var life: float = 0.65
-var max_life: float = 0.65
-
-static func spawn(parent: Node, world_pos: Vector3, amount: float, is_heavy: bool = false):
-	var pop = Label3D.new()
-	pop.set_script(load("res://damage_popup_3d.gd"))
-	pop.position = world_pos + Vector3(randf_range(-0.3, 0.3), 1.6, randf_range(-0.3, 0.3))
-	pop.text = ("%d!" % int(round(amount))) if is_heavy else str(int(round(amount)))
-	pop.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	pop.no_depth_test = true
-	pop.font_size = 54 if is_heavy else 38
-	pop.outline_size = 8
-	pop.modulate = Color(1.0, 0.82, 0.2) if is_heavy else Color.WHITE
-	pop.vel = Vector3(randf_range(-0.6, 0.6), 2.8 if is_heavy else 2.1, randf_range(-0.6, 0.6))
-	parent.add_child(pop)
-
-func _process(delta: float):
-	life -= delta
-	position += vel * delta
-	vel.y = lerpf(vel.y, 0.4, 4.0 * delta)
-	modulate.a = clampf(life / max_life, 0.0, 1.0)
-	if life <= 0.0:
-		queue_free()
 
 
 --- C:\Projects\chaosvale\2d\dialogue_bo.gd ---
@@ -1649,7 +1481,10 @@ func spawn_monster(m_type: String, pos: Vector2, home_pos: Vector2):
 		"anim": randf() * 6.0,
 		"patrol_target": home_pos,
 		"patrol_wait": randf_range(0.5, 2.0),
-		"atk_cd": 0.0
+		"atk_cd": 0.0,
+		"vel": Vector2.ZERO,
+		"stun": 0.0,
+		"hurt_flash": 0.0
 	})
 
 func _process(delta: float):
@@ -1822,6 +1657,9 @@ func _draw():
 		elif m_type == "murloc":
 			_draw_murloc(step, out)
 			
+		if e.get("hurt_flash", 0.0) > 0.0:
+			draw_circle(Vector2(0, -18), 16.0 if m_type == "orc" else 12.0, Color(1, 1, 1, 0.65))
+
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		
 		var top_y = -46 if m_type == "orc" else -37
@@ -2710,7 +2548,11 @@ static func step(hero: CharacterBody2D, delta: float):
 	if hero.attack_cd_timer > 0.0: hero.attack_cd_timer -= delta
 	if hero.dash_cooldown > 0.0: hero.dash_cooldown -= delta
 	if hero.invuln_timer > 0.0: hero.invuln_timer -= delta
-	
+	if hero.combo_window_timer > 0.0:
+		hero.combo_window_timer -= delta
+		if hero.combo_window_timer <= 0.0:
+			hero.combo_step = 0
+
 	if hero.is_talking:
 		hero.velocity = Vector2.ZERO
 		hero.rts_order_type = ""
@@ -2819,9 +2661,11 @@ static func _check_auto_attack(hero: CharacterBody2D):
 					break
 			if target_pos != Vector2.INF: break
 	if target_pos != Vector2.INF:
-		var diff_x = target_pos.x - hero.global_position.x
-		if abs(diff_x) > 1.0:
-			hero.facing_dir = 1.0 if diff_x > 0.0 else -1.0
+		var aim = (target_pos - hero.global_position).normalized()
+		if aim != Vector2.ZERO:
+			hero.last_move_dir = aim
+		if abs(aim.x) > 0.05:
+			hero.facing_dir = 1.0 if aim.x > 0.0 else -1.0
 		hero._on_attack_pressed()
 
 static func _check_contact_damage(hero: CharacterBody2D):
@@ -3527,6 +3371,76 @@ func _draw():
 			draw_circle(drop_pos, 6.0, Color(0.22, 0.24, 0.28))
 			draw_circle(drop_pos, 4.8, Color.GRAY)
 			draw_circle(drop_pos + Vector2(-1.5, -1.5), 2.0, Color.LIGHT_GRAY)
+
+
+--- C:\Projects\chaosvale\2d\make_icon.py ---
+
+import math, struct, zlib
+from pathlib import Path
+
+W, H = 512, 512
+buf = bytearray(W * H * 4)
+
+def px(x, y, r, g, b, a=255):
+    if 0 <= x < W and 0 <= y < H:
+        i = (y * W + x) * 4
+        buf[i], buf[i + 1], buf[i + 2], buf[i + 3] = r, g, b, a
+
+def circle(cx, cy, rad, col):
+    r2 = rad * rad
+    for y in range(int(cy - rad - 1), int(cy + rad + 2)):
+        for x in range(int(cx - rad - 1), int(cx + rad + 2)):
+            if (x - cx) ** 2 + (y - cy) ** 2 <= r2:
+                px(x, y, *col)
+
+def poly(pts, col):
+    ys = [p[1] for p in pts]
+    for y in range(max(0, int(min(ys))), min(H - 1, int(max(ys)) + 1)):
+        xs = []
+        for i in range(len(pts)):
+            x1, y1 = pts[i]
+            x2, y2 = pts[(i + 1) % len(pts)]
+            if (y1 <= y < y2) or (y2 <= y < y1):
+                xs.append(x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+        xs.sort()
+        for k in range(0, len(xs) - 1, 2):
+            for x in range(max(0, int(xs[k])), min(W, int(xs[k + 1]) + 1)):
+                px(x, y, *col)
+
+# 1. РўС‘РјРЅРѕ-СЃРёРЅРёР№ РіСЂР°РґРёРµРЅС‚РЅС‹Р№ С„РѕРЅ
+for y in range(H):
+    for x in range(W):
+        d = min(1.0, math.hypot((x - 256) / 256.0, (y - 256) / 256.0))
+        px(x, y, int(34 * (1 - d) + 11 * d), int(48 * (1 - d) + 14 * d), int(84 * (1 - d) + 24 * d))
+
+# 2. Р СѓРЅРёС‡РµСЃРєРёР№ РєР»РёРЅРѕРє РїРѕ РґРёР°РіРѕРЅР°Р»Рё
+poly([(115, 397), (132, 414), (412, 134), (418, 94), (378, 100)], (226, 238, 252))
+poly([(124, 405), (132, 414), (412, 134), (418, 94)], (125, 211, 252))
+poly([(125, 345), (195, 415), (183, 427), (113, 357)], (234, 179, 8))
+poly([(95, 417), (125, 387), (137, 399), (107, 429)], (120, 53, 15))
+circle(98, 426, 16, (234, 179, 8))
+
+# 3. РљРѕСЂРѕР»РµРІСЃРєРёР№ С‰РёС‚ СЃ Р·РѕР»РѕС‚РѕР№ РєР°Р№РјРѕР№
+poly([(146, 118), (366, 118), (366, 270), (256, 418), (146, 270)], (234, 179, 8))
+poly([(164, 134), (348, 134), (348, 262), (256, 394), (164, 262)], (30, 58, 138))
+poly([(256, 134), (348, 134), (348, 262), (256, 394)], (23, 37, 84))
+
+# 4. Р С‹С†Р°СЂСЃРєРёР№ С€Р»РµРј, Р°Р»С‹Р№ РїР»СЋРјР°Р¶ Рё Р·РѕР»РѕС‚РѕРµ Р·Р°Р±СЂР°Р»Рѕ
+poly([(256, 136), (195, 118), (182, 168), (235, 165)], (220, 38, 38))
+circle(256, 232, 66, (15, 23, 42))
+circle(256, 232, 58, (148, 163, 184))
+poly([(256, 174), (314, 232), (256, 290)], (100, 116, 139))
+poly([(212, 222), (300, 222), (294, 238), (218, 238)], (15, 23, 42))
+poly([(222, 227), (290, 227), (288, 233), (224, 233)], (250, 204, 21))
+poly([(249, 176), (263, 176), (263, 286), (249, 286)], (234, 179, 8))
+
+raw = b"".join(b"\x00" + bytes(buf[y * W * 4:(y + 1) * W * 4]) for y in range(H))
+chunk = lambda tag, d: struct.pack(">I", len(d)) + tag + d + struct.pack(">I", zlib.crc32(tag + d) & 0xFFFFFFFF)
+png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b"")
+
+out = Path(r"C:\Projects\chaosvale\icon.png")
+out.write_bytes(png)
+print("РРєРѕРЅРєР° СЃРѕР·РґР°РЅР°:", out)
 
 
 --- C:\Projects\chaosvale\2d\melee_swing_2d.gd ---
