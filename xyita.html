@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, Arial, sans-serif; }
+  body { background: #111; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .card {
+    width: 1200px;
+    height: 900px;
+    background: radial-gradient(circle at 85% 20%, #1d3b6e 0%, #0b1120 60%, #070b14 100%);
+    color: #ffffff;
+    padding: 75px 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 2px solid #1e293b;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid #38bdf8;
+    color: #7dd3fc;
+    font-size: 26px;
+    font-weight: 600;
+    padding: 12px 26px;
+    border-radius: 12px;
+    width: fit-content;
+    letter-spacing: 0.5px;
+  }
+  h1 {
+    font-size: 74px;
+    font-weight: 800;
+    line-height: 1.12;
+    margin-top: 28px;
+    letter-spacing: -1px;
+  }
+  h1 span { color: #38bdf8; }
+  .list {
+    list-style: none;
+    margin: 35px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .list li {
+    font-size: 34px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .check {
+    color: #22c55e;
+    font-weight: 900;
+    font-size: 36px;
+  }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 38px;
+  }
+  .price {
+    background: #2563eb;
+    color: #fff;
+    font-size: 46px;
+    font-weight: 800;
+    padding: 20px 44px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.45);
+  }
+  .sub {
+    font-size: 28px;
+    color: #94a3b8;
+    text-align: right;
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <div class="badge">УСТАНОВКА И НАСТРОЙКА ПОД КЛЮЧ</div>
+      <h1>ЛОКАЛЬНАЯ <span>НЕЙРОСЕТЬ</span><br>НА ВАШ КОМПЬЮТЕР</h1>
+      <ul class="list">
+        <li><span class="check">✓</span> Работает без интернета, VPN и подписок</li>
+        <li><span class="check">✓</span> Тексты, код, работа с файлами и генерация фото</li>
+        <li><span class="check">✓</span> LLaMA 3, DeepSeek, Qwen, Stable Diffusion</li>
+      </ul>
+    </div>
+    <div class="footer">
+      <div class="price">От 500 ₽</div>
+      <div class="sub">Удалённо за 30 минут<br>Оплата после проверки</div>
+    </div>
+  </div>
+</body>
+</html>
