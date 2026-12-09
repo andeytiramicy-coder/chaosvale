@@ -48,3 +48,101 @@ chaosvale/
 1. Установите **Godot Engine 4.3+**.
 2. Откройте Godot Project Manager, нажмите **Import** и выберите файл `project.godot` из корня репозитория.
 3. Нажмите **F5** для запуска игры.
+
+## 📂 Архитектура проекта
+
+```text
+chaosvale/
+├── 2d/
+│   ├── action_system.gd
+│   ├── base_db.gd
+│   ├── base_manager.gd
+│   ├── base_visuals.gd
+│   ├── build_icon.gd
+│   ├── build_placement.gd
+│   ├── building_baker.gd
+│   ├── building_interior_ui.gd
+│   ├── camera_controller.gd
+│   ├── camp_manager.gd
+│   ├── camp_visuals.gd
+│   ├── chunk.gd
+│   ├── combat_2d_db.gd
+│   ├── combat_fx_2d.gd
+│   ├── dialogue_bo.gd
+│   ├── dialogue_box.gd
+│   ├── enemy_manager.gd
+│   ├── enemy_visuals.gd
+│   ├── entity_db.gd
+│   ├── fate_simulator.gd
+│   ├── fight_controls.gd
+│   ├── forge_dialog.gd
+│   ├── harvest_effects.gd
+│   ├── hero.gd
+│   ├── hero_motor.gd
+│   ├── hero_setup.gd
+│   ├── hero_stats.gd
+│   ├── hero_visuals.gd
+│   ├── hud_theme.gd
+│   ├── icon.svg
+│   ├── icon.svg.import
+│   ├── inspector_layout.gd
+│   ├── interior_room.gd
+│   ├── joystick.gd
+│   ├── loot_manager.gd
+│   ├── make_icon.py
+│   ├── melee_swing_2d.gd
+│   ├── merchant_npc.gd
+│   ├── minimap_ui.gd
+│   ├── model_painter.gd
+│   ├── native_contractor_ui.gd
+│   ├── object_visuals.gd
+│   ├── portrait_renderer.gd
+│   ├── selection_ring.gd
+│   ├── shipwreck_intro.gd
+│   ├── shop_dialog.gd
+│   ├── sprite_baker.gd
+│   ├── start_camp.gd
+│   ├── stats_dialog.gd
+│   ├── structure_db.gd
+│   ├── structure_dialog.gd
+│   ├── structure_manager.gd
+│   ├── structure_spawner.gd
+│   ├── structure_visuals.gd
+│   ├── structures.gd
+│   ├── terrain_generator.gd
+│   ├── time_system.gd
+│   ├── ui_manager.gd
+│   ├── unit_info_helper.gd
+│   ├── unit_inspector_ui.gd
+│   ├── unit_manager.gd
+│   ├── unit_picker.gd
+│   ├── village_builder_intro.gd
+│   ├── wildlife_manager.gd
+│   ├── worker_brain.gd
+│   ├── worker_build_ai.gd
+│   ├── world.gd
+│   ├── world.tscn
+│   ├── world_harvest.gd
+│   ├── world_population.gd
+│   └── worldview_engine.gd
+├── docs/
+│   ├── index.apple-touch-icon.png
+│   ├── index.apple-touch-icon.png.import
+│   ├── index.audio.position.worklet.js
+│   ├── index.audio.worklet.js
+│   ├── index.html
+│   ├── index.icon.png
+│   ├── index.icon.png.import
+│   ├── index.js
+│   ├── index.pck
+│   ├── index.png
+│   ├── index.png.import
+│   └── index.wasm
+├── card_pc.html
+├── export_presets.cfg
+├── icon.png
+├── icon.png.import
+├── project.godot
+├── README.md
+└── world_3d.tscn
+```
