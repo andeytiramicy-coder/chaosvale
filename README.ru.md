@@ -2,7 +2,8 @@
 
 [![Godot Engine](https://shields.io)](https://godotengine.org)
 [![Language](https://shields.io)](https://godotengine.org)
-[![Genre](https://shields.io)]()
+[![Genre](https://shields.io)](https://github.com)
+[![License](https://shields.io)](LICENSE)
 
 [🇬🇧 English version (README.md)](README.md)
 
@@ -61,9 +62,15 @@
 1. **Требования:** скачайте и установите **Godot Engine 4.x** (стандартная версия с поддержкой GDScript).
 2. **Клонируйте репозиторий:**
    ```bash
-   git clone https://github.com<your-username>/chaosvale.git
+   git clone https://github.com
    ```
 3. **Откройте проект в Godot:**
    - Запустите менеджер проектов Godot.
    - Нажмите **Импорт (Import)** и выберите файл `project.godot` в папке `chaosvale`.
 4. **Запуск:** нажмите `F5` (или кнопку **Запустить / Play** в правом верхнем углу редактора).
+
+---
+
+## 📄 Лицензия
+
+Распространяется под лицензией **MIT License**. Подробнее см. в файле [LICENSE](LICENSE).
