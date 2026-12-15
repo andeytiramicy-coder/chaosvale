@@ -1,9 +1,9 @@
 # Chaosvale — Hybrid 3D Sandbox Action-RPG & RTS
 
-![Godot Engine](https://shields.io)
-![GDScript](https://shields.io)
-![Modules](https://shields.io)
-![Genre](https://shields.io)
+![Godot Engine](https://img.shields.io/badge/chaosvale-active-2EA043)
+![GDScript](https://img.shields.io/badge/chaosvale-active-2EA043)
+![Modules](https://img.shields.io/badge/chaosvale-active-2EA043)
+![Genre](https://img.shields.io/badge/chaosvale-active-2EA043)
 
 > **Seamless 67-module hybrid 3D Sandbox Action-RPG and Real-Time Strategy (RTS) engine built on Godot 4.** Transition instantaneously between third-person hero hack-and-slash combat and a top-down tactical command view to direct squads, manage settlement economies, and wage dynamic multi-faction warfare.
 
